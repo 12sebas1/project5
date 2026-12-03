@@ -62,6 +62,7 @@ h1{font-family:'Playfair Display',Georgia,serif;font-weight:800;font-size:clamp(
 .titel{font-family:'Playfair Display',Georgia,serif;font-size:1.35rem;line-height:1.2}
 .strik{width:44px;height:8px;margin:8px auto 0;background:var(--meander) repeat-x center}
 .periode{margin-top:9px;font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:var(--terracotta);font-weight:600}
+.locatie{margin-top:5px;font-size:.8rem;color:var(--inkt-zacht)}
 .uitleg{margin-top:8px;font-size:.88rem;font-style:italic;line-height:1.45;color:var(--inkt-zacht)}
 .hint{display:none;font-size:1.1rem;line-height:1;color:var(--terracotta);font-weight:600;margin-top:2px}
 
@@ -105,7 +106,7 @@ h1{font-family:'Playfair Display',Georgia,serif;font-weight:800;font-size:clamp(
 <body>
 <header>
   <div class="merk">De wereld van toen</div>
-  <h1>Reis door de tijd</h1>
+  <h1>Veluws Verleden</h1>
   <p class="sub">Kies een schoolplaat en ga op ontdekking</p>
   <div class="band"></div>
 </header>
@@ -119,14 +120,14 @@ h1{font-family:'Playfair Display',Georgia,serif;font-weight:800;font-size:clamp(
    uitleg  = korte zin die verschijnt als het doek uitrolt (mag leeg)
    tags    = wat er te doen is op de plaat (mag leeg)                */
 const platen = [
-  { id:"schoolplaat-1", titel:"De prehistorie",             periode:"Tot 800 v.Chr.",         plaatje:"", kleur:"#8a5a44", uitleg:"Jagers, verzamelaars en de eerste boeren.", info:"Hoe leefden mensen toen er nog geen steden, geld of schrift bestonden? Ontdek hoe ze jaagden, bouwden en hun doden begroeven.", tags:["Lezen","Spelletjes"] },
-  { id:"schoolplaat-7", titel:"De Grieken",                 periode:"800 – 146 v.Chr.",       plaatje:"", kleur:"#4d6f8a", uitleg:"Stadstaten, filosofen en de eerste Olympische Spelen.", info:"Athene en Sparta waren totaal verschillend. Ontdek hoe de Grieken leefden, wat ze bedachten en wat wij nog van hen gebruiken.", tags:["Lezen","Spelletjes"] },
-  { id:"schoolplaat-2", titel:"Oog in oog met de Romeinen", periode:"12 v.Chr. – 450 n.Chr.", plaatje:"Plaat3.jpg", kleur:"#a8422c", uitleg:"Soldaten, handelaren en het leven aan de limes.", info:"Loop mee over de grens van het Romeinse Rijk. Wie woonde hier, wat deden ze en hoe zag een dag aan de limes eruit?", tags:["Lezen","Spelletjes"], href:"plaat3/index.html" },
-  { id:"schoolplaat-3", titel:"De middeleeuwen",            periode:"500 – 1500",             plaatje:"", kleur:"#4f6b5c", uitleg:"Ridders, kastelen en het leven in de stad.", info:"Boeren, monniken, ridders en kooplieden: ieder had zijn plek. Ontdek hoe het leven er in een middeleeuwse stad uitzag.", tags:["Lezen","Spelletjes"] },
-  { id:"schoolplaat-8", titel:"De Gouden Eeuw",             periode:"1600 – 1700",            plaatje:"", kleur:"#7a5a2e", uitleg:"Handel over zee, schilders en rijke kooplieden.", info:"Schepen vol specerijen, beroemde schilders en rijke regenten. Maar wie werd er rijk, en wie niet?", tags:["Lezen","Spelletjes"] },
-  { id:"schoolplaat-5", titel:"De industriële revolutie",   periode:"1800 – 1900",            plaatje:"", kleur:"#5f6663", uitleg:"Stoommachines, fabrieken en een veranderend land.", info:"Machines namen het werk over en steden groeiden snel. Hoe veranderde het dagelijks leven voor kinderen en volwassenen?", tags:["Lezen","Spelletjes"] },
-  { id:"schoolplaat-4", titel:"De Tweede Wereldoorlog",     periode:"1939 – 1945",            plaatje:"", kleur:"#6e6a5e", uitleg:"Bezetting, verzet en bevrijding.", info:"Hoe was het om in Nederland te leven tijdens de bezetting? Ontdek verhalen van gewone mensen in een bijzondere tijd.", tags:["Lezen","Spelletjes"] },
-  { id:"schoolplaat-6", titel:"Nederland vandaag",          periode:"Nu",                     plaatje:"", kleur:"#4a7168", uitleg:"Hoe wij nu leven, en waar dat vandaan komt.", info:"Veel van wat je dagelijks ziet heeft een lange geschiedenis. Ontdek wat er sinds vroeger is veranderd en wat gelijk bleef.", tags:["Lezen","Spelletjes"] }
+  { id:"schoolplaat-1", titel:"Vorming van het landschap en de jagers/verzamelaars",                                  periode:"Tot 800 v.Chr.",         locatie:"Nunspeet, Nederland", plaatje:"", kleur:"#8a5a44", uitleg:"Jagers, verzamelaars en de eerste boeren.", info:"Hoe leefden mensen toen er nog geen steden, geld of schrift bestonden? Ontdek hoe ze jaagden, bouwden en hun doden begroeven.", tags:["Lezen","Spelletjes"] },
+  { id:"schoolplaat-7", titel:"De eerste boeren en hun grafheuvel ritueel",                                           periode:"800 – 146 v.Chr.",       locatie:"Barneveld, Nederland", plaatje:"", kleur:"#4d6f8a", uitleg:"Stadstaten, filosofen en de eerste Olympische Spelen.", info:"Athene en Sparta waren totaal verschillend. Ontdek hoe de Grieken leefden, wat ze bedachten en wat wij nog van hen gebruiken.", tags:["Lezen","Spelletjes"] },
+  { id:"schoolplaat-2", titel:"Oog in oog met de Romeinen",                                                           periode:"12 v.Chr. – 450 n.Chr.", locatie:"Ermelo, Nederland", plaatje:"Plaat3.jpg", kleur:"#a8422c", uitleg:"Soldaten, handelaren en het leven aan de limes.", info:"Loop mee over de grens van het Romeinse Rijk. Wie woonde hier, wat deden ze en hoe zag een dag aan de limes eruit?", tags:["Lezen","Spelletjes"], href:"plaat3/index.html" },
+  { id:"schoolplaat-3", titel:"De ijzersterke middeleeuwen",                                                          periode:"500 – 1500",             locatie:"Apeldoorn, Nederland", plaatje:"", kleur:"#4f6b5c", uitleg:"Ridders, kastelen en het leven in de stad.", info:"Boeren, monniken, ridders en kooplieden: ieder had zijn plek. Ontdek hoe het leven er in een middeleeuwse stad uitzag.", tags:["Lezen","Spelletjes"] },
+  { id:"schoolplaat-8", titel:"Hoe de mens in het landschap ingreep en het Veluws natuurgebied ontstond",             periode:"1600 – 1700",            locatie:"Putten, Nederland", plaatje:"", kleur:"#7a5a2e", uitleg:"Handel over zee, schilders en rijke kooplieden.", info:"Schepen vol specerijen, beroemde schilders en rijke regenten. Maar wie werd er rijk, en wie niet?", tags:["Lezen","Spelletjes"] },
+  { id:"schoolplaat-5", titel:"Beken, sprengen, watermolens in het Veluws landschap",                                 periode:"1800 – 1900",            locatie:"Epe, Nederland", plaatje:"", kleur:"#5f6663", uitleg:"Stoommachines, fabrieken en een veranderend land.", info:"Machines namen het werk over en steden groeiden snel. Hoe veranderde het dagelijks leven voor kinderen en volwassenen?", tags:["Lezen","Spelletjes"] },
+  { id:"schoolplaat-4", titel:"Het agrarisch landschap van de Veluwe",                                                periode:"1939 – 1945",            locatie:"Staverden, Nederland", plaatje:"", kleur:"#6e6a5e", uitleg:"Bezetting, verzet en bevrijding.", info:"Hoe was het om in Nederland te leven tijdens de bezetting? Ontdek verhalen van gewone mensen in een bijzondere tijd.", tags:["Lezen","Spelletjes"] },
+  { id:"schoolplaat-6", titel:"Oorlog, vrede en veiligheid op de Veluwe",                                             periode:"Nu",                     locatie:"nog onbekend", plaatje:"", kleur:"#4a7168", uitleg:"Hoe wij nu leven, en waar dat vandaag komt.", info:"Veel van wat je dagelijks ziet heeft een lange geschiedenis. Ontdek wat er sinds vroeger is veranderd en wat gelijk bleef.", tags:["Lezen","Spelletjes"] }
 ];
 
 const romeins = n => { const t=[[10,"X"],[9,"IX"],[5,"V"],[4,"IV"],[1,"I"]]; let r=""; t.forEach(([v,s])=>{while(n>=v){r+=s;n-=v}}); return r; };
@@ -153,6 +154,7 @@ platen.forEach((p,i)=>{
       <div class="rol"><div class="rol-in">
         <div class="rol-body">
           <div class="periode">${p.periode}</div>
+          ${p.locatie ? `<div class="locatie">Locatie: ${p.locatie}</div>` : ""}
           <div class="strik"></div>
           ${p.uitleg ? `<p>${p.uitleg}</p>` : ""}
           ${p.tags && p.tags.length ? `<div class="tags">${p.tags.map(t=>`<span>${t}</span>`).join("")}</div>` : ""}
