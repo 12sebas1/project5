@@ -21,24 +21,31 @@
       user-select: none;
     }
     .image-layer, .scene-image { contain: layout paint; }
-    .image-layer.is-zoomed {
-      
-     }
     .scene-image {
       width: 100%;
       height: 100%;
       display: block;
-      object-fit: cover;
+      object-fit: contain;
       object-position: center;
       transform: translateZ(0);
       image-rendering: auto;
       content-visibility: auto;
       pointer-events: none;
     }
-    .back-link, .info-link { position: absolute; z-index: 2; display: inline-flex; align-items: center; gap: 8px; color: white; font-family: Arial, sans-serif; font-size: 12px; font-weight: 700; text-decoration: none; border-radius: 20px; background: rgba(11, 55, 92, .9); box-shadow: 0 2px 6px rgba(0, 0, 0, .25); }
-    .back-link { top: 14px; left: 14px; padding: 9px 14px; }
+    .menu-toggle, .info-link { position: absolute; z-index: 2; display: inline-flex; align-items: center; justify-content: center; color: white; border: 0; border-radius: 20px; background: rgba(11, 55, 92, .9); box-shadow: 0 2px 6px rgba(0, 0, 0, .25); }
+    .menu-toggle { top: 14px; right: 14px; width: 42px; height: 38px; padding: 9px 10px; cursor: pointer; flex-direction: column; gap: 4px; border: 1px solid #7d2a1a; border-radius: 4px; background: #a8422c; box-shadow: 0 3px 6px rgba(20, 5, 3, .45); }
+    .menu-toggle span { display: block; width: 20px; height: 2px; border-radius: 2px; background: #f4e3b8; }
     .info-link { bottom: 13px; left: 14px; padding: 9px 14px; }
-    .back-link:hover, .info-link:hover { background: #07487a; }
+    .menu-toggle:hover, .menu-toggle:focus-visible { background: #7d2a1a; }
+    .menu-toggle:focus-visible, .menu-close:focus-visible, .menu-back:focus-visible { outline: 3px solid #f4e3b8; outline-offset: 3px; }
+    .menu-overlay { position: absolute; inset: 0; z-index: 20; display: grid; place-items: center; visibility: hidden; opacity: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 40%, rgba(160, 74, 54, .75), transparent 70%), #3d1713; transition: opacity .25s ease, visibility .25s ease; }
+    .menu-overlay::before { position: absolute; inset: 14px; content: ""; border: 1px solid rgba(184, 144, 60, .75); pointer-events: none; }
+    .menu-overlay.is-open { visibility: visible; opacity: 1; pointer-events: auto; }
+    .menu-close { position: absolute; top: 24px; right: 24px; width: 42px; height: 38px; padding: 0; cursor: pointer; color: #f4e3b8; font: 30px/1 Arial, sans-serif; border: 1px solid #7d2a1a; border-radius: 4px; background: #a8422c; box-shadow: 0 3px 6px rgba(20, 5, 3, .45); }
+    .menu-close:hover { background: #7d2a1a; }
+    .menu-back { display: inline-flex; align-items: center; gap: 9px; padding: 8px; color: #f4e3b8; font: 600 18px 'Playfair Display', Georgia, serif; text-decoration: none; text-shadow: 0 2px 6px rgba(20, 5, 3, .7); transition: color .2s ease; }
+    .menu-back span { color: #e6c673; }
+    .menu-back:hover { color: #e6c673; text-decoration: underline; }
     .title-card { position: absolute; top: 14px; right: 14px; z-index: 2; width: min(270px, calc(100% - 28px)); padding: 13px 15px; border: 1px solid rgba(89, 71, 43, .25); border-radius: 6px; background: rgba(255, 250, 235, .93); box-shadow: 0 3px 9px rgba(0, 0, 0, .22); }
     .title-card h1 { margin: 0 0 8px; font-size: 20px; line-height: .95; }
     .title-card p { margin: 0; color: #35434b; font-size: 11px; line-height: 1.25; }
@@ -125,21 +132,21 @@
     <div class="image-layer" id="image-layer">
       <img
         class="scene-image"
-        src="plaat.jpg?v=2"
+        src="plaat.jpg?v=4"
         alt="Schoolplaat over een Romeinse nederzetting in Nederland"
         decoding="async"
         fetchpriority="high"
         sizes="100vw"
       >
 
-      <button class="hotspot" type="button" data-image-position="27.1,72.8" data-zoom="1.8" data-fact="spel" data-action="game" aria-label="Meer informatie en het molenspel"></button>
-      <button class="hotspot" type="button" data-image-position="84,37" data-zoom="2.1" data-fact="soldaat" data-action="quiz" aria-label="Meer informatie en spel over de Romeinse soldaat"></button>
-      <button class="hotspot" type="button" data-image-position="58,38" data-zoom="13" data-fact="dieren" aria-label="Meer informatie over dieren"></button>
-      <button class="hotspot" type="button" data-image-position="57,47" data-zoom="2.4" data-fact="handel" data-action="quiz2" aria-label="Meer informatie over handel en een quiz"></button>
-      <button class="hotspot" type="button" data-image-position="73,55" data-zoom="2.1" data-fact="marskamp" aria-label="Meer informatie over het marskamp"></button>
-      <button class="hotspot" type="button" data-image-position="58,34" data-zoom="2.5" data-fact="dorp" aria-label="Meer informatie over het dorp"></button>
-      <button class="hotspot" type="button" data-image-position="54,68" data-zoom="1.8" data-fact="rivier" data-action="quiz1" aria-label="Meer informatie over de rivier en de geul"></button>
-      <button class="hotspot" type="button" data-image-position="34,66" data-zoom="2.5" data-fact="kinderen" data-activity="game" aria-label="Meer informatie en een mini-game over de kinderen"></button>
+      <button class="hotspot" type="button" data-image-position="27.1,71.2" data-zoom="1.8" data-fact="spel" data-action="game" aria-label="Meer informatie en het molenspel"></button>
+      <button class="hotspot" type="button" data-image-position="84,28.1" data-zoom="2.1" data-fact="soldaat" data-action="quiz" aria-label="Meer informatie en spel over de Romeinse soldaat"></button>
+      <button class="hotspot" type="button" data-image-position="57.5,26.9" data-zoom="13" data-fact="dieren" aria-label="Meer informatie over dieren"></button>
+      <button class="hotspot" type="button" data-image-position="57,40.2" data-zoom="2.4" data-fact="handel" data-action="quiz2" aria-label="Meer informatie over handel en een quiz"></button>
+      <button class="hotspot" type="button" data-image-position="73,49.8" data-zoom="2.1" data-fact="marskamp" aria-label="Meer informatie over het marskamp"></button>
+      <button class="hotspot" type="button" data-image-position="60,24.9" data-zoom="2.5" data-fact="dorp" aria-label="Meer informatie over het dorp"></button>
+      <button class="hotspot" type="button" data-image-position="54,65.4" data-zoom="1.8" data-fact="rivier" data-action="quiz1" aria-label="Meer informatie over de rivier en de geul"></button>
+      <button class="hotspot" type="button" data-image-position="37.4,38.2" data-zoom="2.5" data-fact="kinderen" data-activity="game" aria-label="Meer informatie en een mini-game over de kinderen"></button>
 
     </div>
     <div class="position-tools" role="group" aria-label="Hotspotposities">
@@ -148,13 +155,17 @@
       <button class="position-download" id="position-download" type="button">JSON downloaden</button>
     </div>
     <p class="position-help">Sleep de bolletjes naar de juiste plek. De posities worden automatisch bewaard.</p>
-    <a class="back-link" href="../index.html">← <span>Terug naar overzicht</span></a>
-    <a class="info-link" href="#fact-card">ⓘ <span>Meer weten over de Romeinen?</span></a>
-
+    <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Menu openen" aria-controls="site-menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="menu-overlay" id="site-menu" aria-label="Hoofdnavigatie" aria-hidden="true">
+      <button class="menu-close" id="menu-close" type="button" aria-label="Menu sluiten">×</button>
+      <a class="menu-back" href="../index.html"><span aria-hidden="true">←</span> Terug naar overzicht</a>
+    </nav>
     <article class="fact-card" id="fact-card">
       <button class="close" type="button" aria-label="Sluiten">×</button>
       <div class="fact-media">
-        <img src="plaat.jpg?v=2" alt="Detail van de Romeinse schoolplaat">
+        <img src="plaat.jpg?v=4" alt="Detail van de Romeinse schoolplaat">
       </div>
       <div class="fact-content">
         <div class="fact-copy">
@@ -182,7 +193,7 @@
       vogel: ['Dieren in de omgeving', 'De vogel boven het landschap laat zien dat het dorp en het marskamp midden in een open, natuurlijke omgeving lagen. De Romeinen moesten tijdens hun tochten rekening houden met het landschap en de dieren die daar leefden.']
     };
     const factImages = {
-      spel: ['plaat.jpg', 'De Romeinse schoolplaat met mensen op de voorgrond'],
+      spel: ['plaat.jpg?v=4', 'De Romeinse schoolplaat met mensen op de voorgrond'],
       soldaat: ['img/soldaat.jpg', 'Uitlegplaat van een Romeinse soldaat'],
       dieren: ['img/dier.jpg', 'Romeinse afbeelding van dieren bij een kar'],
       handel: ['img/Romeinse-grensdorp.jpg', 'Handel en dagelijks leven in een Romeins dorp'],
@@ -206,18 +217,40 @@
     const positionEditToggle = document.querySelector('#position-edit-toggle');
     const positionReset = document.querySelector('#position-reset');
     const positionDownload = document.querySelector('#position-download');
+    const menuToggle = document.querySelector('#menu-toggle');
+    const menuOverlay = document.querySelector('#site-menu');
+    const menuClose = document.querySelector('#menu-close');
     const defaultHotspotPositions = Object.fromEntries(
       hotspots.map((hotspot) => [hotspot.dataset.fact, hotspot.dataset.imagePosition])
     );
     let isPositionEditing = false;
-    let imageScale = 1;
-    let imageOffsetX = 0;
+    const baseImageScale = 1.12;
+    let imageScale = baseImageScale;
+    let imageOffsetX = (1 - baseImageScale) * scene.clientWidth / 2;
     let imageOffsetY = 0;
     let pinchStartDistance = null;
     let pinchStartScale = 1;
     let dragState = null;
     let imageRenderFrame = null;
     let hotspotPositionFrame = null;
+    function setMenuOpen(isOpen) {
+      menuOverlay.classList.toggle('is-open', isOpen);
+      menuOverlay.setAttribute('aria-hidden', String(!isOpen));
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+      menuToggle.setAttribute('aria-label', isOpen ? 'Menu sluiten' : 'Menu openen');
+      if (isOpen) menuClose.focus();
+      else menuToggle.focus();
+    }
+
+    menuToggle.addEventListener('click', () => setMenuOpen(true));
+    menuClose.addEventListener('click', () => setMenuOpen(false));
+    menuOverlay.addEventListener('click', (event) => {
+      if (event.target === menuOverlay) setMenuOpen(false);
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && menuOverlay.classList.contains('is-open')) setMenuOpen(false);
+    });
+
     const quiz = {
       title: 'Korte quiz',
       question: 'Waar staat deze soldaat bij?',
@@ -253,13 +286,9 @@
       const imageRatio = sceneImage.naturalWidth / sceneImage.naturalHeight;
       if (!containerWidth || !containerHeight || !imageRatio) return;
 
-      const containerRatio = containerWidth / containerHeight;
-      const renderedWidth = containerRatio > imageRatio
-        ? containerWidth
-        : containerHeight * imageRatio;
-      const renderedHeight = containerRatio > imageRatio
-        ? containerWidth / imageRatio
-        : containerHeight;
+      const renderedScale = Math.min(containerWidth / sceneImage.naturalWidth, containerHeight / sceneImage.naturalHeight);
+      const renderedWidth = sceneImage.naturalWidth * renderedScale;
+      const renderedHeight = sceneImage.naturalHeight * renderedScale;
       const imageOffsetX = (containerWidth - renderedWidth) / 2;
       const imageOffsetY = (containerHeight - renderedHeight) / 2;
 
@@ -333,10 +362,9 @@
       const localY = (clientY - sceneRect.top - imageOffsetY) / imageScale;
       const containerWidth = imageLayer.clientWidth;
       const containerHeight = imageLayer.clientHeight;
-      const imageRatio = sceneImage.naturalWidth / sceneImage.naturalHeight;
-      const containerRatio = containerWidth / containerHeight;
-      const renderedWidth = containerRatio > imageRatio ? containerWidth : containerHeight * imageRatio;
-      const renderedHeight = containerRatio > imageRatio ? containerWidth / imageRatio : containerHeight;
+      const renderedScale = Math.min(containerWidth / sceneImage.naturalWidth, containerHeight / sceneImage.naturalHeight);
+      const renderedWidth = sceneImage.naturalWidth * renderedScale;
+      const renderedHeight = sceneImage.naturalHeight * renderedScale;
       const imageLeft = (containerWidth - renderedWidth) / 2;
       const imageTop = (containerHeight - renderedHeight) / 2;
       const x = Math.max(0, Math.min(100, (localX - imageLeft) / renderedWidth * 100));
@@ -386,7 +414,7 @@
     }
 
     function applyZoom(newScale, focusX, focusY, sourceX = focusX, sourceY = focusY) {
-      const clampMin = 1;
+      const clampMin = baseImageScale;
       const clampMax = 15;
       const previousScale = imageScale || 1;
       const nextScale = Math.min(clampMax, Math.max(clampMin, newScale));
@@ -409,7 +437,7 @@
       imageOffsetY = Math.min(0, Math.max(-maxY, imageOffsetY));
 
       scheduleImageTransform();
-      imageLayer.classList.toggle('is-zoomed', imageScale > 1);
+      imageLayer.classList.toggle('is-zoomed', imageScale > baseImageScale);
     }
 
     function zoomToHotspot(spot) {
@@ -424,8 +452,8 @@
     }
 
     function resetZoom() {
-      imageScale = 1;
-      imageOffsetX = 0;
+      imageScale = baseImageScale;
+      imageOffsetX = (1 - baseImageScale) * scene.clientWidth / 2;
       imageOffsetY = 0;
       scheduleImageTransform();
       imageLayer.classList.remove('is-zoomed');
@@ -535,7 +563,7 @@
     });
 
     imageLayer.addEventListener('pointermove', (event) => {
-      if (!dragState || imageScale <= 1) return;
+      if (!dragState || imageScale <= baseImageScale) return;
       const dx = event.clientX - dragState.x;
       const dy = event.clientY - dragState.y;
       imageOffsetX = dragState.startX + dx;
@@ -572,7 +600,7 @@
         const distance = Math.hypot(dx, dy);
         const ratio = distance / pinchStartDistance;
         applyZoom(pinchStartScale * ratio, (a.clientX + b.clientX) / 2, (a.clientY + b.clientY) / 2);
-      } else if (event.touches.length === 1 && dragState && imageScale > 1) {
+      } else if (event.touches.length === 1 && dragState && imageScale > baseImageScale) {
         const touch = event.touches[0];
         const dx = touch.clientX - dragState.x;
         const dy = touch.clientY - dragState.y;
@@ -606,7 +634,15 @@
     });
     positionDownload.addEventListener('click', downloadHotspotPositions);
     sceneImage.addEventListener('load', positionHotspots);
-    window.addEventListener('resize', scheduleHotspotPositioning, { passive: true });
+    window.addEventListener('resize', () => {
+      if (imageScale === baseImageScale) {
+        imageOffsetX = (1 - baseImageScale) * scene.clientWidth / 2;
+        imageOffsetY = 0;
+        scheduleImageTransform();
+      }
+      scheduleHotspotPositioning();
+    }, { passive: true });
+    scheduleImageTransform();
     positionHotspots();
     loadHotspotPositions();
   </script>
