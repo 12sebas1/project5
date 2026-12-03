@@ -60,14 +60,12 @@ h1{font-family:'Playfair Display',Georgia,serif;font-weight:800;font-size:clamp(
 
 .tekst{padding:12px 6px 4px;text-align:center}
 .titel{font-family:'Playfair Display',Georgia,serif;font-size:1.35rem;line-height:1.2}
-.strik{width:44px;height:8px;margin:8px auto 0;background:var(--meander) repeat-x center}
 .periode{margin-top:9px;font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:var(--terracotta);font-weight:600}
 .locatie{margin-top:5px;font-size:.8rem;color:var(--inkt-zacht)}
-.uitleg{margin-top:8px;font-size:.88rem;font-style:italic;line-height:1.45;color:var(--inkt-zacht)}
 .hint{display:none;font-size:1.1rem;line-height:1;color:var(--terracotta);font-weight:600;margin-top:2px}
 
 /* het uitrollende doek */
-.rol{position:relative;z-index:2;display:grid;grid-template-rows:0fr;transition:grid-template-rows .7s cubic-bezier(.3,.7,.2,1)}
+.rol{position:relative;z-index:2;display:grid;grid-template-rows:1fr}
 .rol-in{min-height:0;overflow:hidden;background:var(--korrel),var(--papier);
   box-shadow:inset 8px 0 14px -10px rgba(120,80,40,.5),inset -8px 0 14px -10px rgba(120,80,40,.5)}
 .rol-body{margin:0 10px;padding:16px 8px 6px;text-align:center;border-top:1px dashed rgba(90,58,34,.4)}
@@ -75,28 +73,22 @@ h1{font-family:'Playfair Display',Georgia,serif;font-weight:800;font-size:clamp(
 .rol-body p{margin-top:10px;font-size:.9rem;line-height:1.45}
 .tags{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:12px}
 .tags span{font-size:.75rem;padding:3px 11px;border:1px solid var(--goud);border-radius:20px;color:var(--hout);background:rgba(184,144,60,.12)}
-.knop{display:flex;align-items:center;justify-content:center;min-height:52px;margin-top:14px;border-radius:6px;background:var(--terracotta);color:#f8ebc8;text-decoration:none;
-  font-family:'Playfair Display',serif;font-weight:600;font-size:1.05rem;box-shadow:0 3px 0 #6e2415,0 6px 10px rgba(60,20,10,.3);touch-action:manipulation}
-.knop:active{transform:translateY(2px);box-shadow:0 1px 0 #6e2415}
 .dicht{display:none;width:100%;min-height:48px;margin-top:6px;background:none;border:0;font:italic .9rem Lora,serif;color:var(--inkt-zacht);touch-action:manipulation}
 .staaf{position:relative;height:13px;margin:12px -6px 0;border-radius:7px;background:linear-gradient(#7a502e,#4a2c18 60%,#321c0e);box-shadow:0 5px 9px rgba(0,0,0,.4)}
 .staaf::before,.staaf::after{content:"";position:absolute;top:-2px;width:16px;height:17px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e6c673,var(--goud) 60%,#7a5a1c)}
 .staaf::before{left:-6px}.staaf::after{right:-6px}
 
-/* actief: uitgerold (muis-hover, toetsenbord of getikt) */
-.plaat.open,.plaat:has(:focus-visible){translate:0 -10px;rotate:0deg;z-index:5}
-.plaat.open .rol,.plaat:has(:focus-visible) .rol{grid-template-rows:1fr}
-.plaat.open .beeld img,.plaat.open .leeg{transform:scale(1.06)}
+/* beweging bij muis-hover en toetsenbordfocus */
+.plaat:has(:focus-visible){translate:0 -10px;rotate:0deg;z-index:5}
+.plaat:has(:focus-visible) .beeld img,.plaat:has(:focus-visible) .leeg{transform:scale(1.06)}
 @media (hover:hover) and (pointer:fine){
   .plaat:hover{translate:0 -10px;rotate:0deg;z-index:5}
-  .plaat:hover .rol{grid-template-rows:1fr}
   .plaat:hover .beeld img,.plaat:hover .leeg{transform:scale(1.06)}
 }
-/* vingers: tikken om uit te rollen */
+/* tekst is altijd zichtbaar */
 @media (hover:none),(pointer:coarse){
-  .hint{display:block}
-  .plaat.open .hint{display:none}
-  .dicht{display:block}
+  .hint{display:none}
+  .dicht{display:none}
 }
 
 @media (max-width:600px){.wand{gap:60px 24px}}
@@ -117,17 +109,16 @@ h1{font-family:'Playfair Display',Georgia,serif;font-weight:800;font-size:clamp(
 /* ===== Hier voeg je platen toe, in volgorde van de tijd =====
    id      = het deel achter # in je link (bijv. "schoolplaat-2")
    plaatje = pad naar de afbeelding ("" laat een kleurvlak zien)
-   uitleg  = korte zin die verschijnt als het doek uitrolt (mag leeg)
    tags    = wat er te doen is op de plaat (mag leeg)                */
 const platen = [
-  { id:"schoolplaat-1", titel:"Vorming van het landschap en de jagers/verzamelaars",                                  periode:"Tot 800 v.Chr.",         locatie:"Nunspeet, Nederland", plaatje:"", kleur:"#8a5a44", uitleg:"Jagers, verzamelaars en de eerste boeren.", info:"Hoe leefden mensen toen er nog geen steden, geld of schrift bestonden? Ontdek hoe ze jaagden, bouwden en hun doden begroeven.", tags:["Lezen","Spelletjes"] },
-  { id:"schoolplaat-7", titel:"De eerste boeren en hun grafheuvel ritueel",                                           periode:"800 – 146 v.Chr.",       locatie:"Barneveld, Nederland", plaatje:"", kleur:"#4d6f8a", uitleg:"Stadstaten, filosofen en de eerste Olympische Spelen.", info:"Athene en Sparta waren totaal verschillend. Ontdek hoe de Grieken leefden, wat ze bedachten en wat wij nog van hen gebruiken.", tags:["Lezen","Spelletjes"] },
-  { id:"schoolplaat-2", titel:"Oog in oog met de Romeinen",                                                           periode:"12 v.Chr. – 450 n.Chr.", locatie:"Ermelo, Nederland", plaatje:"Plaat3.jpg", kleur:"#a8422c", uitleg:"Soldaten, handelaren en het leven aan de limes.", info:"Loop mee over de grens van het Romeinse Rijk. Wie woonde hier, wat deden ze en hoe zag een dag aan de limes eruit?", tags:["Lezen","Spelletjes"], href:"plaat3/index.html" },
-  { id:"schoolplaat-3", titel:"De ijzersterke middeleeuwen",                                                          periode:"500 – 1500",             locatie:"Apeldoorn, Nederland", plaatje:"", kleur:"#4f6b5c", uitleg:"Ridders, kastelen en het leven in de stad.", info:"Boeren, monniken, ridders en kooplieden: ieder had zijn plek. Ontdek hoe het leven er in een middeleeuwse stad uitzag.", tags:["Lezen","Spelletjes"] },
-  { id:"schoolplaat-8", titel:"Hoe de mens in het landschap ingreep en het Veluws natuurgebied ontstond",             periode:"1600 – 1700",            locatie:"Putten, Nederland", plaatje:"", kleur:"#7a5a2e", uitleg:"Handel over zee, schilders en rijke kooplieden.", info:"Schepen vol specerijen, beroemde schilders en rijke regenten. Maar wie werd er rijk, en wie niet?", tags:["Lezen","Spelletjes"] },
-  { id:"schoolplaat-5", titel:"Beken, sprengen, watermolens in het Veluws landschap",                                 periode:"1800 – 1900",            locatie:"Epe, Nederland", plaatje:"", kleur:"#5f6663", uitleg:"Stoommachines, fabrieken en een veranderend land.", info:"Machines namen het werk over en steden groeiden snel. Hoe veranderde het dagelijks leven voor kinderen en volwassenen?", tags:["Lezen","Spelletjes"] },
-  { id:"schoolplaat-4", titel:"Het agrarisch landschap van de Veluwe",                                                periode:"1939 – 1945",            locatie:"Staverden, Nederland", plaatje:"", kleur:"#6e6a5e", uitleg:"Bezetting, verzet en bevrijding.", info:"Hoe was het om in Nederland te leven tijdens de bezetting? Ontdek verhalen van gewone mensen in een bijzondere tijd.", tags:["Lezen","Spelletjes"] },
-  { id:"schoolplaat-6", titel:"Oorlog, vrede en veiligheid op de Veluwe",                                             periode:"Nu",                     locatie:"nog onbekend", plaatje:"", kleur:"#4a7168", uitleg:"Hoe wij nu leven, en waar dat vandaag komt.", info:"Veel van wat je dagelijks ziet heeft een lange geschiedenis. Ontdek wat er sinds vroeger is veranderd en wat gelijk bleef.", tags:["Lezen","Spelletjes"] }
+  { id:"schoolplaat-1", titel:"Vorming van het landschap en de jagers/verzamelaars",                                  periode:"Tot 800 v.Chr.",         locatie:"Nunspeet, Nederland", plaatje:"", kleur:"#8a5a44", info:"Hoe leefden mensen toen er nog geen steden, geld of schrift bestonden? Ontdek hoe ze jaagden, bouwden en hun doden begroeven.", tags:["Lezen","Spelletjes"] },
+  { id:"schoolplaat-7", titel:"De eerste boeren en hun grafheuvel ritueel",                                           periode:"800 – 146 v.Chr.",       locatie:"Barneveld, Nederland", plaatje:"", kleur:"#4d6f8a", info:"Athene en Sparta waren totaal verschillend. Ontdek hoe de Grieken leefden, wat ze bedachten en wat wij nog van hen gebruiken.", tags:["Lezen","Spelletjes"] },
+  { id:"schoolplaat-2", titel:"Oog in oog met de Romeinen",                                                           periode:"12 v.Chr. – 450 n.Chr.", locatie:"Ermelo, Nederland", plaatje:"Plaat3.jpg", kleur:"#a8422c", info:"Loop mee over de grens van het Romeinse Rijk. Wie woonde hier, wat deden ze en hoe zag een dag aan de limes eruit?", tags:["Lezen","Spelletjes"], href:"plaat3/index.html" },
+  { id:"schoolplaat-3", titel:"De ijzersterke middeleeuwen",                                                          periode:"500 – 1500",             locatie:"Apeldoorn, Nederland", plaatje:"", kleur:"#4f6b5c", info:"Boeren, monniken, ridders en kooplieden: ieder had zijn plek. Ontdek hoe het leven er in een middeleeuwse stad uitzag.", tags:["Lezen","Spelletjes"] },
+  { id:"schoolplaat-8", titel:"Hoe de mens in het landschap ingreep en het Veluws natuurgebied ontstond",             periode:"1600 – 1700",            locatie:"Putten, Nederland", plaatje:"", kleur:"#7a5a2e", info:"Schepen vol specerijen, beroemde schilders en rijke regenten. Maar wie werd er rijk, en wie niet?", tags:["Lezen","Spelletjes"] },
+  { id:"schoolplaat-5", titel:"Beken, sprengen, watermolens in het Veluws landschap",                                 periode:"1800 – 1900",            locatie:"Epe, Nederland", plaatje:"", kleur:"#5f6663", info:"Machines namen het werk over en steden groeiden snel. Hoe veranderde het dagelijks leven voor kinderen en volwassenen?", tags:["Lezen","Spelletjes"] },
+  { id:"schoolplaat-4", titel:"Het agrarisch landschap van de Veluwe",                                                periode:"1939 – 1945",            locatie:"Staverden, Nederland", plaatje:"", kleur:"#6e6a5e", info:"Hoe was het om in Nederland te leven tijdens de bezetting? Ontdek verhalen van gewone mensen in een bijzondere tijd.", tags:["Lezen","Spelletjes"] },
+  { id:"schoolplaat-6", titel:"Oorlog, vrede en veiligheid op de Veluwe",                                             periode:"Nu",                     locatie:"nog onbekend", plaatje:"", kleur:"#4a7168", info:"Veel van wat je dagelijks ziet heeft een lange geschiedenis. Ontdek wat er sinds vroeger is veranderd en wat gelijk bleef.", tags:["Lezen","Spelletjes"] }
 ];
 
 const romeins = n => { const t=[[10,"X"],[9,"IX"],[5,"V"],[4,"IV"],[1,"I"]]; let r=""; t.forEach(([v,s])=>{while(n>=v){r+=s;n-=v}}); return r; };
@@ -155,10 +146,7 @@ platen.forEach((p,i)=>{
         <div class="rol-body">
           <div class="periode">${p.periode}</div>
           ${p.locatie ? `<div class="locatie">Locatie: ${p.locatie}</div>` : ""}
-          <div class="strik"></div>
-          ${p.uitleg ? `<p>${p.uitleg}</p>` : ""}
           ${p.tags && p.tags.length ? `<div class="tags">${p.tags.map(t=>`<span>${t}</span>`).join("")}</div>` : ""}
-          <a class="knop" href="${bestemming}">Open de plaat →</a>
           <button class="dicht" type="button">Rol weer op ⌃</button>
           <div class="staaf"></div>
         </div>
@@ -167,19 +155,6 @@ platen.forEach((p,i)=>{
   wand.appendChild(el);
 });
 
-/* Vingers: eerste tik rolt uit, tweede tik (of de knop) opent de plaat */
-const aanraking = matchMedia("(hover: none), (pointer: coarse)");
-const sluitAlles = () => document.querySelectorAll(".plaat.open").forEach(x=>x.classList.remove("open"));
-document.addEventListener("click", e=>{
-  if(!aanraking.matches) return;
-  const plaat = e.target.closest(".plaat");
-  if(e.target.closest(".dicht")){ sluitAlles(); return; }
-  if(!plaat){ sluitAlles(); return; }
-  if(!plaat.classList.contains("open") && e.target.closest(".papier")){
-    e.preventDefault(); sluitAlles(); plaat.classList.add("open");
-  }
-});
-document.addEventListener("keydown", e=>{ if(e.key==="Escape") sluitAlles(); });
 </script>
 </body>
 </html>
