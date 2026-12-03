@@ -7,8 +7,8 @@
   <style>
     :root { --blue: #087bea; --ink: #1d2a35; }
     * { box-sizing: border-box; }
-    body { min-height: 100vh; margin: 0; overflow: hidden; color: var(--ink); font-family: Georgia, 'Times New Roman', serif; background: #17232b; }
-    .scene { position: relative; width: 100vw; height: 100vh; min-height: 420px; overflow: hidden; contain: layout paint; }
+    body { min-height: 100vh; margin: 0; overflow: hidden; color: var(--ink); font-family: Georgia, 'Times New Roman', serif; background: #000000; }
+    .scene { position: relative; width: 100vw; height: 100vh; min-height: 420px; overflow: hidden; contain: layout paint; background: #000; }
     .image-layer {
       position: absolute;
       inset: 0;
@@ -125,7 +125,7 @@
     <div class="image-layer" id="image-layer">
       <img
         class="scene-image"
-        src="plaat.jpg"
+        src="plaat.jpg?v=2"
         alt="Schoolplaat over een Romeinse nederzetting in Nederland"
         decoding="async"
         fetchpriority="high"
@@ -154,7 +154,7 @@
     <article class="fact-card" id="fact-card">
       <button class="close" type="button" aria-label="Sluiten">×</button>
       <div class="fact-media">
-        <img src="plaat.jpg" alt="Detail van de Romeinse schoolplaat">
+        <img src="plaat.jpg?v=2" alt="Detail van de Romeinse schoolplaat">
       </div>
       <div class="fact-content">
         <div class="fact-copy">
