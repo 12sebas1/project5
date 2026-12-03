@@ -135,7 +135,7 @@
       <button class="hotspot" type="button" data-image-position="27.1,72.8" data-zoom="1.8" data-fact="spel" data-action="game" aria-label="Meer informatie en het molenspel"></button>
       <button class="hotspot" type="button" data-image-position="84,37" data-zoom="2.1" data-fact="soldaat" data-action="quiz" aria-label="Meer informatie en spel over de Romeinse soldaat"></button>
       <button class="hotspot" type="button" data-image-position="58,38" data-zoom="13" data-fact="dieren" aria-label="Meer informatie over dieren"></button>
-      <button class="hotspot" type="button" data-image-position="57,47" data-zoom="2.4" data-fact="handel" aria-label="Meer informatie over handel"></button>
+      <button class="hotspot" type="button" data-image-position="57,47" data-zoom="2.4" data-fact="handel" data-action="quiz2" aria-label="Meer informatie over handel en een quiz"></button>
       <button class="hotspot" type="button" data-image-position="73,55" data-zoom="2.1" data-fact="marskamp" aria-label="Meer informatie over het marskamp"></button>
       <button class="hotspot" type="button" data-image-position="58,34" data-zoom="2.5" data-fact="dorp" aria-label="Meer informatie over het dorp"></button>
       <button class="hotspot" type="button" data-image-position="54,68" data-zoom="1.8" data-fact="rivier" data-action="quiz1" aria-label="Meer informatie over de rivier en de geul"></button>
@@ -238,6 +238,13 @@
       choices: ['Om water op te vangen', 'Om het kamp te verdedigen', 'Om planten te laten groeien'],
       answer: 1,
       success: 'Precies! De geul maakte het moeilijker om het marskamp binnen te komen.'
+    };
+    const quiz2 = {
+      title: 'Korte quiz',
+      question: 'wat deden romeinen vaak met de mensen in de omgeving van hun marskamp?',
+      choices: ['handel drijven', 'vechten', 'stelen'],
+      answer: 0,
+      success: 'Precies! De romeinen konden in de omgeving van hun marskamp handel drijven met de lokale bevolking.'
     };
 
     function positionHotspots() {
@@ -346,7 +353,7 @@
     }
 
     function showActivity(type) {
-      const content = type === 'quiz' ? quiz : type === 'quiz1' ? quiz1 : game;
+      const content = type === 'quiz' ? quiz : type === 'quiz1' ? quiz1 : type === 'quiz2' ? quiz2 : game;
       activity.innerHTML = `<h3>${content.title}</h3><p>${content.question}</p><div class="choices"></div><p class="activity-result" aria-live="polite"></p>`;
       const choices = activity.querySelector('.choices');
       const result = activity.querySelector('.activity-result');
@@ -458,7 +465,7 @@
       factMedia.classList.toggle('is-soldier', spot.dataset.fact === 'soldaat');
       factImage.classList.toggle('is-soldier', spot.dataset.fact === 'soldaat');
       activity.innerHTML = '';
-      if (spot.dataset.action === 'quiz' || spot.dataset.action === 'quiz1') showActivity(spot.dataset.action);
+      if (spot.dataset.action === 'quiz' || spot.dataset.action === 'quiz1' || spot.dataset.action === 'quiz2') showActivity(spot.dataset.action);
       if (spot.dataset.activity) showActivity(spot.dataset.activity);
       if (spot.dataset.action === 'game') {
         openMillGame();
