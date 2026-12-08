@@ -47,6 +47,7 @@
     .board-line.horizontal { top: calc(50% - 1.5px); left: 0; width: 16.5%; height: 3px; }
     .board-line.horizontal.right { left: auto; right: 0; }
     .mill-point { position: absolute; z-index: 1; width: 27px; height: 27px; padding: 0; cursor: pointer; transform: translate(-50%, -50%); border: 3px solid #fff7df; border-radius: 50%; background: #c9863c; box-shadow: 0 1px 4px rgba(0, 0, 0, .3); }
+    .mill-point-number { position: absolute; inset: 0; z-index: 2; display: grid; place-items: center; color: #fff; font-family: Arial, sans-serif; font-size: 10px; font-weight: 700; line-height: 1; text-shadow: 0 1px 2px rgba(0, 0, 0, .55); pointer-events: none; }
     .mill-point:hover, .mill-point:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
     .mill-point.blue { background: #247bc0; }
     .mill-point.red { background: #b84c3d; }
@@ -123,31 +124,14 @@
             <div class="mill-board" id="mill-board" aria-label="Molenspelbord">
           <span class="board-line vertical"></span><span class="board-line vertical bottom"></span>
           <span class="board-line horizontal"></span><span class="board-line horizontal right"></span>
-          <button class="mill-point point-0" data-point="0" type="button" aria-label="Punt 1"></button>
-          <button class="mill-point point-1" data-point="1" type="button" aria-label="Punt 2"></button>
-          <button class="mill-point point-2" data-point="2" type="button" aria-label="Punt 3"></button>
-          <button class="mill-point point-3" data-point="3" type="button" aria-label="Punt 4"></button>
-          <button class="mill-point point-4" data-point="4" type="button" aria-label="Punt 5"></button>
-          <button class="mill-point point-5" data-point="5" type="button" aria-label="Punt 6"></button>
-          <button class="mill-point point-6" data-point="6" type="button" aria-label="Punt 7"></button>
-          <button class="mill-point point-7" data-point="7" type="button" aria-label="Punt 8"></button>
-          <button class="mill-point point-8" data-point="8" type="button" aria-label="Punt 9"></button>
-          <button class="mill-point point-9" data-point="9" type="button" aria-label="Punt 10"></button>
-          <button class="mill-point point-10" data-point="10" type="button" aria-label="Punt 11"></button>
-          <button class="mill-point point-11" data-point="11" type="button" aria-label="Punt 12"></button>
-          <button class="mill-point point-12" data-point="12" type="button" aria-label="Punt 13"></button>
-          <button class="mill-point point-13" data-point="13" type="button" aria-label="Punt 14"></button>
-          <button class="mill-point point-14" data-point="14" type="button" aria-label="Punt 15"></button>
-          <button class="mill-point point-15" data-point="15" type="button" aria-label="Punt 16"></button>
-          <button class="mill-point point-16" data-point="16" type="button" aria-label="Punt 17"></button>
-          <button class="mill-point point-17" data-point="17" type="button" aria-label="Punt 18"></button>
-          <button class="mill-point point-18" data-point="18" type="button" aria-label="Punt 19"></button>
-          <button class="mill-point point-19" data-point="19" type="button" aria-label="Punt 20"></button>
-          <button class="mill-point point-20" data-point="20" type="button" aria-label="Punt 21"></button>
-          <button class="mill-point point-21" data-point="21" type="button" aria-label="Punt 22"></button>
-          <button class="mill-point point-22" data-point="22" type="button" aria-label="Punt 23"></button>
-              <button class="mill-point point-23" data-point="23" type="button" aria-label="Punt 24"></button>
-            </div>
+          <button class="mill-point point-0" data-point="0" type="button" aria-label="Punt 1"><span class="mill-point-number">1</span></button>
+          <button class="mill-point point-1" data-point="1" type="button" aria-label="Punt 2"><span class="mill-point-number">2</span></button>
+          <button class="mill-point point-2" data-point="2" type="button" aria-label="Punt 3"><span class="mill-point-number">3</span></button>
+          <button class="mill-point point-3" data-point="3" type="button" aria-label="Punt 4"><span class="mill-point-number">4</span></button>
+          <button class="mill-point point-4" data-point="4" type="button" aria-label="Punt 5"><span class="mill-point-number">5</span></button>
+          <button class="mill-point point-5" data-point="5" type="button" aria-label="Punt 6"><span class="mill-point-number">6</span></button>
+          <button class="mill-point point-6" data-point="6" type="button" aria-label="Punt 7"><span class="mill-point-number">7</span></button>
+          <button class="mill-point point-7" data-point="7" type="button" aria-label="Punt 8"><span class="mill-point-number">8</span></button>
           </div>
           <p class="game-legend"><span class="legend-blue">Blauw: jij</span><span class="legend-red">Rood: tegenstander</span></p>
           <p class="game-result" id="game-result" aria-live="polite"></p>
